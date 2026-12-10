@@ -318,3 +318,41 @@ header .header-tool {
 .header-tool:hover .header-tool-icon {
     background: #174b91;
 }
+
+/* Demo Settings */
+
+button.reset-menu {
+    color: #b91c1c;
+    border: 1px solid #dca5a5;
+    background: #fff5f5;
+}
+
+.reset-menu small {
+    color: #555;
+}
+
+button.reset-menu:hover {
+    background: #fee2e2;
+}
+
+/* Reset confirmation button */
+
+button.danger {
+    background: #b91c1c;
+    color: white;
+    border: 1px solid #b91c1c;
+}
+
+button.danger:hover {
+    background: #991b1b;
+}
+
+/* Bottom navigation SVG icons */
+
+nav .nav-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0 auto;
+    flex-shrink: 0;
+}

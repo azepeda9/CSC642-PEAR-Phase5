@@ -16,10 +16,11 @@
     <div class="phone">
 
         <header>
-            <button class="header-tool" data-go="create" aria-label="Create">
-                <span class="header-tool-icon" aria-hidden="true">+</span>
-                <span class="header-tool-label">Create</span>
-            </button>
+            <button id="headerCreate" class="header-tool"
+                data-go="create" aria-label="Create">
+            <span class="header-tool-icon" aria-hidden="true">+</span>
+            <span class="header-tool-label">Create</span>
+        </button>
 
             <strong>facbook</strong>
 
@@ -40,9 +41,44 @@
 
             <button data-go="search">⌕<span>Search</span></button>
 
-            <button data-go="market">▣<span>Market</span></button>
+            <button data-go="market">
+                <svg class="nav-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
 
-            <button data-go="profile">♙<span>Profile</span></button>
+                    <path d="M4 11h16l-2 10H6L4 11z"/>
+                    <path d="M2 11h20"/>
+                    <path d="M7 11l5-8 5 8"/>
+                    <path d="M9 15v3"/>
+                    <path d="M15 15v3"/>
+
+                </svg>
+
+                <span>Market</span>
+            </button>
+
+            <button data-go="profile">
+                <svg class="nav-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2H4z"/>
+
+                </svg>
+
+                <span>Profile</span>
+            </button>
 
         </nav>
 
@@ -71,6 +107,22 @@
         <h2 id="successText"></h2>
 
         <button class="primary" id="dismiss">OK</button>
+
+    </dialog>
+
+    <dialog id="resetConfirm" aria-labelledby="resetTitle">
+
+        <h2 id="resetTitle">Reset Demo?</h2>
+
+        <p>
+            This will remove your saved changes and restore
+            the application to its original state.
+        </p>
+
+        <div class="actions">
+            <button id="cancelReset">Cancel</button>
+            <button class="danger" id="confirmReset">Reset</button>
+        </div>
 
     </dialog>
 

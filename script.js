@@ -157,7 +157,41 @@ function feedback(message){
 
 function render(){
     const header=$('headerAction'),
-        inProfile=['profile','edit','share','alerts'].includes(page);
+        inProfile=['profile','edit','share','alerts','settings'].includes(page);
+
+    const headerCreate=$('headerCreate');
+
+    headerCreate.dataset.go=inProfile?'settings':'create';
+
+    headerCreate.setAttribute(
+        'aria-label',
+        inProfile?'Settings':'Create'
+    );
+
+    headerCreate.innerHTML=`
+        <span class="header-tool-icon" aria-hidden="true">
+            ${inProfile?`
+                <svg width="24" height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M12 2l2 3 3-.5 1.5 2.6
+                             -1 2.9 2.5 2-1 3-3 .5
+                             -1.5 2.6.5 3H10l-.5-3
+                             -2.6-1.5-3 .5-1.5-2.6
+                             2-2.5-1-3L6 6l3 .5z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            `:'+'}
+        </span>
+
+        <span class="header-tool-label">
+            ${inProfile?'Settings':'Create'}
+        </span>
+    `;
 
     header.dataset.go=inProfile?'alerts':'messages';
     header.innerHTML=`
@@ -190,7 +224,7 @@ function render(){
 
     const activePage = page === 'account'
         ? 'search'
-        : ['edit','share','alerts'].includes(page)
+        : ['edit','share','alerts','settings'].includes(page)
         ? 'profile'
         : ['create','picture','messages','story'].includes(page)
         ? 'home'
@@ -475,6 +509,29 @@ function render(){
             }
         `;
     }
+
+// Settings screen
+else if(page==='settings'){
+    screen.innerHTML=`
+        ${back}
+
+        <h1>Settings</h1>
+
+        <h2>Demo Settings</h2>
+
+        <p class="muted">
+            Manage your saved demo activity.
+        </p>
+
+        <button class="menu reset-menu" id="resetDemo">
+            ↻ Reset Demo
+
+            <small>
+                Restore the application to its original state.
+            </small>
+        </button>
+    `;
+}
 
     // Edit profile
     else if(page==='edit'){
@@ -1005,6 +1062,53 @@ document.addEventListener('click', e => {
 
     if (button.id === 'nextStory') {
         openStory(currentStory + 1);
+    }
+});
+
+// Handle demo reset
+document.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+
+    if(!button||button.disabled)return;
+
+    if(button.id==='resetDemo'){
+        $('resetConfirm').showModal();
+    }
+
+    else if(button.id==='cancelReset'){
+        $('resetConfirm').close();
+    }
+
+    else if(button.id==='confirmReset'){
+        try{
+            localStorage.removeItem('pear-profile');
+            localStorage.removeItem('pear-posts');
+            localStorage.removeItem('pear-viewed-stories');
+        }
+        catch{
+            $('resetConfirm').close();
+
+            feedback('Unable to reset saved demo data.');
+            return;
+        }
+
+        profile={...defaults};
+        posts=[];
+        selected.clear();
+
+        searchQuery='';
+        selectedAccount=null;
+
+        currentStory=0;
+        viewedStories.clear();
+
+        tab='Posts';
+
+        $('resetConfirm').close();
+
+        go('home');
+
+        feedback('Demo successfully reset');
     }
 });
 
