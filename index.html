@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PEAR – Facebook redesign</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><div class="phone"><header><button data-go="create">＋ Create post</button><strong>facebook</strong><button id="headerAction" data-go="messages" aria-label="Messages">✉</button></header><main id="screen" tabindex="-1"></main><nav aria-label="Main navigation"><button data-go="home">⌂<span>Home</span></button><button data-go="video">▷<span>Video</span></button><button data-go="search">⌕<span>Search</span></button><button data-go="market">▣<span>Market</span></button><button data-go="profile">♙<span>Profile</span></button></nav></div><dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Post this image?</h2><p>You are about to post your selected photos publicly to your followers in this demo. Do you want to proceed?</p><div class="actions"><button id="cancelPost">Cancel</button><button class="primary" id="publish">Proceed</button></div></dialog><dialog id="success" aria-labelledby="successText"><div class="tick">✓</div><h2 id="successText"></h2><button class="primary" id="dismiss">OK</button></dialog><div id="announcement" role="status" class="sr"></div></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>PEAR – Facbook redesign</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <div class="phone">
+
+        <header>
+            <button class="header-tool" data-go="create" aria-label="Create">
+                <span class="header-tool-icon" aria-hidden="true">+</span>
+                <span class="header-tool-label">Create</span>
+            </button>
+
+            <strong>facbook</strong>
+
+            <button id="headerAction" class="header-tool"
+                    data-go="messages" aria-label="Messages">
+                <span class="header-tool-icon" aria-hidden="true">💬</span>
+                <span class="header-tool-label">Messages</span>
+            </button>
+        </header>
+
+        <main id="screen" tabindex="-1"></main>
+
+        <nav aria-label="Main navigation">
+
+            <button data-go="home">⌂<span>Home</span></button>
+
+            <button data-go="video">▷<span>Video</span></button>
+
+            <button data-go="search">⌕<span>Search</span></button>
+
+            <button data-go="market">▣<span>Market</span></button>
+
+            <button data-go="profile">♙<span>Profile</span></button>
+
+        </nav>
+
+    </div>
+
+    <dialog id="confirm" aria-labelledby="confirmTitle">
+
+        <h2 id="confirmTitle">Post this image?</h2>
+
+        <p>
+            You are about to post your selected photos publicly to your
+            followers in this demo. Do you want to proceed?
+        </p>
+
+        <div class="actions">
+            <button id="cancelPost">Cancel</button>
+            <button class="primary" id="publish">Proceed</button>
+        </div>
+
+    </dialog>
+
+    <dialog id="success" aria-labelledby="successText">
+
+        <div class="tick">✓</div>
+
+        <h2 id="successText"></h2>
+
+        <button class="primary" id="dismiss">OK</button>
+
+    </dialog>
+
+    <div id="announcement" role="status" class="sr"></div>
+
+</body>
+
+</html>

@@ -157,7 +157,7 @@ body{font-size:17px}header button{font-size:14px}nav span{font-size:13px;font-we
 }
 
 
-/* Functional Facebook Stories */
+/* Functional Facbook Stories */
 
 .story-button {
     flex: 1;
@@ -279,4 +279,42 @@ body{font-size:17px}header button{font-size:14px}nav span{font-size:13px;font-we
     color: #526071;
     border-color: #c7d3e4;
     opacity: 0.7;
+}
+/* Header Create button */
+
+header .header-tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    min-width: 70px;
+    min-height: 60px;
+}
+
+.header-tool-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2166cf;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.header-tool-label {
+    color: #174b91;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-tool:hover .header-tool-icon {
+    background: #174b91;
 }

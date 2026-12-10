@@ -1,6 +1,6 @@
 # CSC 642 — PEAR | Phase 5
 
-A student-built, mobile-first functional prototype of a Facebook redesign for older adults. This is a local simulation, not Facebook or an official Meta product.
+Facbook is a student-built, mobile-first functional prototype of a Facebook redesign for older adults. This is a local simulation, not Facebook or an official Meta product.
 
 ## Setup
 No packages, database, account, or API key required. Use a modern browser. Open `index.html` directly, or (recommended) run `python3 -m http.server 8000` in the repository directory and open http://localhost:8000. On Windows use `py -m http.server 8000` if necessary. In GitHub Codespaces, run the same command and open forwarded port 8000 in the browser.
@@ -26,7 +26,7 @@ See TESTING.md. The team should complete browser testing before presentation and
 
 Users can search for other accounts by name or username, select a matching account, and view their profile information and example posts. Search supports partial names and different capitalization. Users can return to their previous search results or clear their search. Other users' profiles are read only.
 
-### Facebook Stories
+### Facbook Stories
 
 Users can open stories from the Home screen and navigate between them using Previous and Next buttons. The story viewer displays the user's name, photograph, caption, and current story progress. Viewed stories are labeled and saved using localStorage so their status remains after refreshing the page.
 

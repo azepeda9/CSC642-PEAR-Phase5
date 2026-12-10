@@ -129,7 +129,7 @@ function avatar(src=images.avatar){
 function person(
     name=profile.name,
     src=images.avatar,
-    subtitle=profile.show?profile.location:'Facebook demo'
+    subtitle=profile.show?profile.location:'Facbook demo'
 ){
     return `
         <div class="person">
@@ -160,7 +160,28 @@ function render(){
         inProfile=['profile','edit','share','alerts'].includes(page);
 
     header.dataset.go=inProfile?'alerts':'messages';
-    header.textContent=inProfile?'♧ Alerts':'✉';
+    header.innerHTML=`
+    <span class="header-tool-icon" aria-hidden="true">
+        ${inProfile?'🔔':`
+            <svg width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                         9 9 0 0 1-4-.9L3 21l1.9-5.5
+                         a9 9 0 0 1-.9-4A8.5 8.5 0 0 1
+                         12.5 3h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+                <circle cx="8" cy="12" r="0.7" fill="currentColor"/>
+                <circle cx="12" cy="12" r="0.7" fill="currentColor"/>
+                <circle cx="16" cy="12" r="0.7" fill="currentColor"/>
+            </svg>
+        `}
+    </span>
+
+    <span class="header-tool-label">
+        ${inProfile?'Alerts':'Messages'}
+    </span>
+    `;
 
     header.setAttribute(
         'aria-label',
@@ -231,7 +252,7 @@ function render(){
             `).join('')}
 
             <article class="post">
-                ${person('Jenny Chen',images.feedAuthor,'Facebook demo')}
+                ${person('Jenny Chen',images.feedAuthor,'Facbook demo')}
 
                 <p>
                     A little ocean air, a few good friends.
@@ -281,7 +302,7 @@ function render(){
                 ${person(
                     story.name,
                     story.src,
-                    'Facebook Story'
+                    'Facbook Story'
                 )}
 
                 <img class="story-photo"
