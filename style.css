@@ -101,3 +101,182 @@ body{font-size:17px}header button{font-size:14px}nav span{font-size:13px;font-we
     width: 52px;
     height: 52px;
 }
+
+
+/* Functional search and account profiles */
+
+.search-result {
+    width: 100%;
+    text-align: left;
+    color: #17202c;
+    border: 1px solid #c7d3e4;
+    padding: 14px;
+    min-height: 80px;
+}
+
+.search-result:hover {
+    background: #dbeaff;
+    border-color: #2166cf;
+}
+
+.search-result strong {
+    font-size: 18px;
+}
+
+.result-arrow {
+    margin-left: auto;
+    font-size: 30px;
+    color: #174b91;
+}
+
+#clearSearch {
+    margin-top: 0;
+    font-weight: bold;
+}
+
+.account-profile {
+    text-align: center;
+    padding: 24px 12px;
+    margin: 16px 0;
+    background: #f0f5fc;
+    border-radius: 12px;
+}
+
+.account-profile .avatar {
+    width: 110px;
+    height: 110px;
+}
+
+.account-profile h2 {
+    font-size: 24px;
+    margin: 12px 0 4px;
+}
+
+.account-profile p {
+    font-size: 17px;
+}
+
+
+/* Functional Facebook Stories */
+
+.story-button {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    border: 1px solid transparent;
+    padding: 8px 2px;
+    color: #17202c;
+    border-radius: 12px;
+}
+
+.story-button:hover {
+    background: #eef5ff;
+    border-color: #c7d3e4;
+}
+
+.story-button .avatar {
+    width: 68px;
+    height: 68px;
+    border: 3px solid #0866d9;
+    padding: 2px;
+}
+
+.story-button.viewed .avatar {
+    border-color: #87919e;
+}
+
+.story-name {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.story-status {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #174b91;
+    margin-top: 4px;
+}
+
+.story-button.viewed .story-status {
+    color: #526071;
+}
+
+.story-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.story-toolbar button {
+    font-weight: bold;
+}
+
+.story-progress {
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+
+.story-progress-track {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.story-progress-track span {
+    flex: 1;
+    height: 6px;
+    border-radius: 6px;
+    background: #dce2ea;
+}
+
+.story-progress-track .filled {
+    background: #2166cf;
+}
+
+.story-viewer {
+    background: #f0f5fc;
+    border: 1px solid #dce2ea;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.story-photo {
+    display: block;
+    width: 100%;
+    height: 380px;
+    max-height: 50vh;
+    object-fit: contain;
+    background: #e1e7ef;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.story-caption {
+    font-size: 18px;
+    text-align: center;
+    margin: 16px 0 4px;
+}
+
+.story-controls {
+    margin-top: 20px;
+}
+
+.story-controls button {
+    min-height: 52px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.story-controls button:disabled {
+    background: #e9edf2;
+    color: #526071;
+    border-color: #c7d3e4;
+    opacity: 0.7;
+}

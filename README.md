@@ -19,3 +19,19 @@ HTML, CSS and vanilla JavaScript were selected to minimize setup and support eas
 
 ## Manual testing checklist
 See TESTING.md. The team should complete browser testing before presentation and submission.
+
+## Additional Functional Interactions
+
+### User Search and Profile Viewing
+
+Users can search for other accounts by name or username, select a matching account, and view their profile information and example posts. Search supports partial names and different capitalization. Users can return to their previous search results or clear their search. Other users' profiles are read only.
+
+### Facebook Stories
+
+Users can open stories from the Home screen and navigate between them using Previous and Next buttons. The story viewer displays the user's name, photograph, caption, and current story progress. Viewed stories are labeled and saved using localStorage so their status remains after refreshing the page.
+
+Stories do not advance automatically, allowing users to view them at their own pace.
+
+### Limitations
+
+Both features use mock accounts and local image assets. The application does not connect to Facebook or require a database. Messaging and other preview features remain outside the scope of this implementation.
