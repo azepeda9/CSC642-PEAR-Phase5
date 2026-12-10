@@ -50,6 +50,59 @@ let profile=load('pear-profile',defaults),
     page='home',
     tab='Posts';
 
+    let searchQuery = '';
+    let selectedAccount = null;
+
+    let currentStory = 0;
+let viewedStories = new Set(
+    load('pear-viewed-stories', [])
+);
+
+// Mock stories using existing image assets
+function getStories() {
+    return [
+        {
+            id: 'maya',
+            name: profile.name,
+            src: images.avatar,
+            photo: images.storyMaya,
+            caption: 'Enjoying the little things in life.',
+            alt: 'A moment from Maya’s day'
+        },
+        {
+            id: 'alex',
+            name: 'Alex Morgan',
+            src: images.storyAlex,
+            photo: images.sunset,
+            caption: 'Beautiful evening by the ocean.',
+            alt: 'Sunset by the ocean'
+        },
+        {
+            id: 'sofia',
+            name: 'Sofia Park',
+            src: images.storySofia,
+            photo: images.garden,
+            caption: 'Enjoying some time in the garden.',
+            alt: 'Flowers in a garden'
+        }
+    ];
+}
+
+// Open a story and save its viewed status
+function openStory(index) {
+    const stories = getStories();
+
+    if (index < 0 || index >= stories.length) return;
+
+    currentStory = index;
+
+    viewedStories.add(stories[index].id);
+
+    persist('pear-viewed-stories', [...viewedStories]);
+
+    go('story');
+}
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({
     '&':'&amp;',
     '<':'&lt;',
@@ -114,11 +167,13 @@ function render(){
         inProfile?'Alerts':'Messages'
     );
 
-    const activePage=['edit','share','alerts'].includes(page)
-        ?'profile'
-        :['create','picture','messages'].includes(page)
-        ?'home'
-        :page;
+    const activePage = page === 'account'
+        ? 'search'
+        : ['edit','share','alerts'].includes(page)
+        ? 'profile'
+        : ['create','picture','messages','story'].includes(page)
+        ? 'home'
+        : page;
 
     document.querySelectorAll('nav button').forEach(b=>{
         b.classList.toggle('active',b.dataset.go===activePage);
@@ -133,21 +188,32 @@ function render(){
 
     // Home screen
     if(page==='home'){
-        const stories=[
-            {name:profile.name,src:images.avatar},
-            {name:'Alex Morgan',src:images.storyAlex},
-            {name:'Sofia Park',src:images.storySofia}
-        ];
+        const stories = getStories();
 
         screen.innerHTML=`
             <strong>Stories</strong>
 
             <div class="stories">
-                ${stories.map(s=>`
-                    <div class="story">
+                ${stories.map((s, i) => `
+                    <button
+                        class="story story-button
+                            ${viewedStories.has(s.id) ? 'viewed' : ''}"
+                        data-story="${i}"
+                        aria-label="View ${esc(s.name)}'s story,
+                            ${viewedStories.has(s.id) ? 'viewed' : 'new'}">
+
                         ${avatar(s.src)}
-                        <br>${esc(s.name)}
-                    </div>
+
+                        <span class="story-name">
+                            ${esc(s.name)}
+                        </span>
+
+                        <span class="story-status">
+                            ${viewedStories.has(s.id)
+                                ? '✓ Viewed'
+                                : 'New story'}
+                        </span>
+                    </button>
                 `).join('')}
             </div>
 
@@ -180,6 +246,80 @@ function render(){
             </article>
         `;
     }
+
+
+    // Functional story viewer
+    else if(page === 'story') {
+        const stories = getStories();
+        const story = stories[currentStory];
+
+        screen.innerHTML = `
+            <div class="story-toolbar">
+                <h1>Stories</h1>
+
+                <button data-go="home">
+                    ✕ Close
+                </button>
+            </div>
+
+            <p class="story-progress" role="status">
+                Story ${currentStory + 1} of ${stories.length}
+            </p>
+
+            <div class="story-progress-track"
+                aria-hidden="true">
+
+                ${stories.map((s, i) => `
+                    <span class="
+                        ${i <= currentStory ? 'filled' : ''}
+                    "></span>
+                `).join('')}
+            </div>
+
+            <section class="story-viewer">
+
+                ${person(
+                    story.name,
+                    story.src,
+                    'Facebook Story'
+                )}
+
+                <img class="story-photo"
+                    src="${story.photo}"
+                    alt="${esc(story.alt)}">
+
+                <p class="story-caption">
+                    ${esc(story.caption)}
+                </p>
+
+            </section>
+
+            <div class="actions story-controls">
+                <button id="previousStory"
+                    ${currentStory === 0 ? 'disabled' : ''}>
+                    ← Previous
+                </button>
+
+                <button id="nextStory"
+                    class="primary"
+                    ${currentStory === stories.length - 1
+                        ? 'disabled' : ''}>
+                    Next →
+                </button>
+            </div>
+
+            <p class="center muted">
+                ${currentStory === stories.length - 1
+                    ? 'You have reached the last story.'
+                    : 'Take your time viewing each story.'}
+            </p>
+
+            <button class="wide" data-go="home">
+                Close Stories
+            </button>
+        `;
+    }
+
 
     // Create menu
     else if(page==='create'){
@@ -408,9 +548,10 @@ function render(){
         `;
     }
 
+    
     // Search screen
-    else if(page==='search'){
-        screen.innerHTML=`
+    else if(page === 'search') {
+        screen.innerHTML = `
             <h1>Search</h1>
 
             <label class="field">
@@ -418,14 +559,74 @@ function render(){
 
                 <input id="searchInput"
                     type="search"
+                    value="${esc(searchQuery)}"
                     placeholder="Search by name or username">
             </label>
 
+            <button id="clearSearch" class="wide">
+                Clear search
+            </button>
+
             <div id="searchResults" aria-live="polite">
-                Enter a name to search mock accounts.
             </div>
         `;
+
+        updateSearchResults();
     }
+
+    // Read-only profile for a searched account
+    else if(page === 'account') {
+        const account = selectedAccount;
+
+        if (!account) {
+            go('search');
+            return;
+        }
+
+        screen.innerHTML = `
+            <button data-go="search">
+                ← Back to Search
+            </button>
+
+            <h1>Profile</h1>
+
+            <section class="account-profile">
+                ${avatar(account.src)}
+
+                <h2>${esc(account.name)}</h2>
+
+                <p class="muted">
+                    @${esc(account.handle)}
+                </p>
+
+                <p>${esc(account.bio)}</p>
+            </section>
+
+            <h2>Posts</h2>
+
+            ${account.pictures.length
+                ? account.pictures.map((src, i) => `
+                    <article class="post">
+                        ${person(
+                            account.name,
+                            account.src,
+                            'Public post · Demo'
+                        )}
+
+                        <img class="media"
+                            src="${src}"
+                            alt="Shared photo ${i + 1} by ${esc(account.name)}">
+                    </article>
+                `).join('')
+                : '<p class="notice">No example posts to display.</p>'
+            }
+
+            <button class="wide" data-go="search">
+                Back to Search
+            </button>
+        `;
+    }
+
 
     // Video feed preview
     else if(page==='video'){
@@ -535,9 +736,8 @@ function render(){
             <h1>${titles[page]||'Preview'}</h1>
 
             <p class="notice">
-                This screen is a navigation preview.
-                The functional flows are Picture Post
-                and Edit Profile.
+                Messaging is not available in this prototype.
+                Please return to Home to continue.
             </p>
 
             <button data-go="home">Return home</button>
@@ -649,53 +849,142 @@ document.addEventListener('submit',e=>{
     )
 });
 
-// Existing mock search functionality
-document.addEventListener('input',e=>{
-    if(e.target.id!=='searchInput')return;
 
-    const q=e.target.value.trim().toLowerCase();
-
-    const people=[
+// Mock accounts available through search
+function getMockAccounts() {
+    return [
         {
-            name:profile.name,
-            handle:'mayachen',
-            src:images.avatar
+            name: profile.name,
+            handle: 'mayachen',
+            src: images.avatar,
+            bio: profile.show
+                ? profile.bio
+                : 'Personal information hidden',
+            pictures: []
         },
         {
-            name:'Alex Morgan',
-            handle:'alexmorgan',
-            src:images.storyAlex
+            name: 'Alex Morgan',
+            handle: 'alexmorgan',
+            src: images.storyAlex,
+            bio: 'Enjoying nature, traveling, and spending time with family.',
+            pictures: [images.sunset, images.beachVideo]
         },
         {
-            name:'Sofia Park',
-            handle:'sofiapark',
-            src:images.storySofia
+            name: 'Sofia Park',
+            handle: 'sofiapark',
+            src: images.storySofia,
+            bio: 'Coffee lover, gardener, and photography enthusiast.',
+            pictures: [images.coffee, images.garden]
         },
         {
-            name:'Jenny Chen',
-            handle:'jennychen',
-            src:images.feedAuthor
+            name: 'Jenny Chen',
+            handle: 'jennychen',
+            src: images.feedAuthor,
+            bio: 'Making memories with friends and family.',
+            pictures: [images.feed, images.sunset]
         }
     ];
+}
 
-    const matches=people.filter(p=>
-        (p.name+' @'+p.handle).toLowerCase().includes(q)
+// Display matching accounts without rebuilding the page
+function updateSearchResults() {
+    const results = $('searchResults');
+
+    if (!results) return;
+
+    const q = searchQuery.trim().toLowerCase();
+
+    const matches = getMockAccounts().filter(p =>
+        (p.name + ' @' + p.handle)
+            .toLowerCase()
+            .includes(q)
     );
 
-    $('searchResults').innerHTML=!q
-        ?'Enter a name to search mock accounts.'
-        :matches.length
-        ?matches.map(p=>`
-            <div class="notice search-person">
+    if (!q) {
+        results.textContent =
+            'Enter a name or username to search accounts.';
+        return;
+    }
+
+    if (!matches.length) {
+        results.textContent = 'No matching accounts found.';
+        return;
+    }
+
+    results.innerHTML = `
+        <p class="muted">
+            ${matches.length} matching account(s)
+        </p>
+
+        ${matches.map(p => `
+            <button class="notice search-person search-result"
+                data-account="${esc(p.handle)}">
+
                 ${avatar(p.src)}
 
                 <div>
                     <strong>${esc(p.name)}</strong>
                     <br>@${esc(p.handle)}
+                    <br><span class="muted">View profile</span>
                 </div>
-            </div>
-        `).join('')
-        :'No matching accounts found.';
+
+                <span class="result-arrow" aria-hidden="true">
+                    ›
+                </span>
+            </button>
+        `).join('')}
+    `;
+}
+
+// Update results as the user types
+document.addEventListener('input', e => {
+    if (e.target.id !== 'searchInput') return;
+
+    searchQuery = e.target.value;
+    updateSearchResults();
+});
+
+// Open accounts and clear search
+document.addEventListener('click', e => {
+    const button = e.target.closest('button');
+
+    if (!button || button.disabled) return;
+
+    if (button.dataset.account) {
+        selectedAccount = getMockAccounts().find(
+            p => p.handle === button.dataset.account
+        );
+
+        if (selectedAccount) {
+            go('account');
+        }
+    }
+
+    if (button.id === 'clearSearch') {
+        searchQuery = '';
+        $('searchInput').value = '';
+        updateSearchResults();
+        $('searchInput').focus();
+    }
+});
+
+// Handle story selection and navigation
+document.addEventListener('click', e => {
+    const button = e.target.closest('button');
+
+    if (!button || button.disabled) return;
+
+    if (button.dataset.story !== undefined) {
+        openStory(Number(button.dataset.story));
+    }
+
+    if (button.id === 'previousStory') {
+        openStory(currentStory - 1);
+    }
+
+    if (button.id === 'nextStory') {
+        openStory(currentStory + 1);
+    }
 });
 
 render();

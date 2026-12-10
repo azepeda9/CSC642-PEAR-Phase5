@@ -10,3 +10,29 @@
 
 - Verify alerts are in the profile header, not bottom navigation; Edit Profile is prominent; active tab remains highlighted in child screens.
 - Search for Alex or @sofiapark; check matching results and no-match feedback.
+
+## Additional Phase 5 Test Cases
+
+| Test case | Expected result | Result |
+|---|---|---|
+| Search by username | Matching account appears | Pending |
+| Search by partial name | Relevant accounts appear | Pending |
+| Search with different capitalization | Matching accounts appear | Pending |
+| Search for nonexistent account | No matching accounts message | Pending |
+| Clear search | Input and results are cleared | Pending |
+| Select account | Correct profile and posts appear | Pass |
+| Return to search | Previous query and results remain | Pending |
+| View another profile | No profile editing option | Pending |
+| Open story | Correct story content appears | Pending |
+| Next and Previous | Correct story is displayed | Pending |
+| First and last story | Unavailable navigation is disabled | Pending |
+| Close story | Returns to Home | Pending |
+| Viewed story | Story displays viewed status | Pending |
+| Refresh application | Viewed status persists | Pending |
+| Publish picture post | Post appears on Home | Pending |
+| Cancel picture post | No new post is published | Pending |
+| Edit profile | Changes are saved | Pending |
+| Profile privacy | Visibility settings work correctly | Pending |
+| Navigation | Existing navigation remains functional | Pending |
+| Browser console | No JavaScript errors | Pending |
+| Mobile layout | Interface remains readable and usable | Pending |
